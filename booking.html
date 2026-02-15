@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Consultation | Decodesmind</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Flatpickr (Modern Date Picker) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/dark.css">
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+    <!-- Meta Pixel Code -->
+    <script>
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () {
+                n.callMethod ?
+                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+            n.queue = []; t = b.createElement(e); t.async = !0;
+            t.src = v; s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s)
+        }(window, document, 'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', 'YOUR_PIXEL_ID_HERE');
+        fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+            src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID_HERE&ev=PageView&noscript=1" /></noscript>
+    <!-- End Meta Pixel Code -->
+</head>
+
+<body class="booking-page">
+
+    <div class="booking-container">
+        <a href="index.html" class="back-link">← Back to Home</a>
+
+        <div class="booking-card">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <h2 id="questionTitle">Let's get started...</h2>
+
+            <form id="bookingForm">
+                <!-- Step 1: Services (Click Options) -->
+                <div class="form-step active" data-step="1">
+                    <label>What service are you looking for?</label>
+                    <div class="options-grid">
+                        <button type="button" class="option-btn"
+                            onclick="selectOption('service', 'Social Media')">Social Media</button>
+                        <button type="button" class="option-btn" onclick="selectOption('service', 'SEO')">SEO /
+                            Ranking</button>
+                        <button type="button" class="option-btn" onclick="selectOption('service', 'Ads')">Paid Ads
+                            (FB/Insta)</button>
+                        <button type="button" class="option-btn" onclick="selectOption('service', 'Web Dev')">Website
+                            Design</button>
+                        <button type="button" class="option-btn" onclick="selectOption('service', 'Full Package')">Full
+                            Digital Marketing</button>
+                        <button type="button" class="option-btn" onclick="showOtherInput('service')">Other...</button>
+                    </div>
+                    <div id="other_input_service" class="other-input-container hidden">
+                        <input type="text" placeholder="Please specify your service..."
+                            onchange="selectOption('service', this.value)">
+                        <button type="button" class="btn-primary" onclick="nextStep()">Next</button>
+                    </div>
+                    <input type="hidden" name="service" id="input_service">
+                </div>
+
+                <!-- Step 2: Industry (Click Options) -->
+                <div class="form-step" data-step="2">
+                    <label>Which industry describes you best?</label>
+                    <div class="options-grid">
+                        <button type="button" class="option-btn" onclick="selectOption('industry', 'Real Estate')">Real
+                            Estate</button>
+                        <button type="button" class="option-btn"
+                            onclick="selectOption('industry', 'E-commerce')">E-commerce / Retail</button>
+                        <button type="button" class="option-btn" onclick="selectOption('industry', 'Coaching')">Coaching
+                            / Education</button>
+                        <button type="button" class="option-btn" onclick="selectOption('industry', 'Health')">Health &
+                            Fitness</button>
+                        <button type="button" class="option-btn" onclick="showOtherInput('industry')">Other...</button>
+                    </div>
+                    <div id="other_input_industry" class="other-input-container hidden">
+                        <input type="text" placeholder="Please specify your industry..."
+                            onchange="selectOption('industry', this.value)">
+                        <button type="button" class="btn-primary" onclick="nextStep()">Next</button>
+                    </div>
+                    <input type="hidden" name="industry" id="input_industry">
+                </div>
+
+                <!-- Step 3: Goal (Click Options) -->
+                <div class="form-step" data-step="3">
+                    <label>What is your #1 goal right now?</label>
+                    <div class="options-grid">
+                        <button type="button" class="option-btn" onclick="selectOption('goal', 'More Leads')">Get More
+                            Leads</button>
+                        <button type="button" class="option-btn" onclick="selectOption('goal', 'More Sales')">Increase
+                            Sales</button>
+                        <button type="button" class="option-btn" onclick="selectOption('goal', 'Brand Awareness')">Build
+                            Brand Awareness</button>
+                        <button type="button" class="option-btn" onclick="selectOption('goal', 'Website Traffic')">Get
+                            Website Traffic</button>
+                        <button type="button" class="option-btn" onclick="showOtherInput('goal')">Other...</button>
+                    </div>
+                    <div id="other_input_goal" class="other-input-container hidden">
+                        <input type="text" placeholder="Please specify your goal..."
+                            onchange="selectOption('goal', this.value)">
+                        <button type="button" class="btn-primary" onclick="nextStep()">Next</button>
+                    </div>
+                    <input type="hidden" name="goal" id="input_goal">
+                </div>
+
+                <!-- Step 4: Budget (Click Options) -->
+                <div class="form-step" data-step="4">
+                    <label>What is your monthly marketing budget?</label>
+                    <div class="options-grid">
+                        <button type="button" class="option-btn" onclick="selectOption('budget', 'Under 15k')">Under
+                            ₹15,000</button>
+                        <button type="button" class="option-btn" onclick="selectOption('budget', '15k - 50k')">₹15,000 -
+                            ₹50,000</button>
+                        <button type="button" class="option-btn"
+                            onclick="selectOption('budget', '50k+')">₹50,000+</button>
+                    </div>
+                    <input type="hidden" name="budget" id="input_budget">
+                </div>
+
+                <!-- Step 5: Experience (Click Options) -->
+                <div class="form-step" data-step="5">
+                    <label>Have you run ads before?</label>
+                    <div class="options-grid">
+                        <button type="button" class="option-btn" onclick="selectOption('experience', 'No')">No, First
+                            Time</button>
+                        <button type="button" class="option-btn"
+                            onclick="selectOption('experience', 'Yes - Bad Results')">Yes, but didn't work</button>
+                        <button type="button" class="option-btn"
+                            onclick="selectOption('experience', 'Yes - Good Results')">Yes, looking to scale</button>
+                    </div>
+                    <input type="hidden" name="experience" id="input_experience">
+                </div>
+
+                <!-- Step 6: Website (Text - Optional) -->
+                <div class="form-step" data-step="6">
+                    <label>Do you have a website? (Optional)</label>
+                    <input type="text" name="website" placeholder="www.yourwebsite.com">
+                    <button type="button" class="btn-primary mt-20" onclick="nextStep()">Next</button>
+                </div>
+
+                <!-- Step 7: Details (Contact Info) -->
+                <div class="form-step" data-step="7">
+                    <label>Almost done! Where should we send the plan?</label>
+                    <input type="text" name="fullName" placeholder="Your Full Name" required>
+                    <input type="text" name="businessName" placeholder="Business Name" required>
+                    <input type="email" name="email" placeholder="Email Address" required>
+                    <input type="text" name="phone" placeholder="Phone Number (WhatsApp)" required>
+
+                    <label style="margin-top: 20px;">Pick a Time for a Quick Call:</label>
+                    <label style="margin-top: 20px;">Pick a Time for a Quick Call:</label>
+                    <input type="text" id="dateTimeInput" name="appointmentTime" placeholder="Select Date & Time..."
+                        required>
+
+                    <button type="submit" class="btn-primary btn-large mt-20">Confirm Booking</button>
+                </div>
+            </form>
+
+            <div id="successMessage" class="hidden">
+                <div class="success-icon">✓</div>
+                <h3>All Done!</h3>
+                <p>We've received your details. Vivek or a team member will contact you shortly at the selected time.
+                </p>
+                <a href="index.html" class="btn-secondary mt-20">Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

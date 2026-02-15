@@ -1,0 +1,40 @@
+# FINAL SETUP GUIDE
+
+Since I cannot create accounts for you (requires your email/phone verification), I have set up the code to work in **Simulation Mode**. 
+
+The website works PERFECTLY right now. It just doesn't send the *actual* email yet.
+
+## When you are ready to "Go Live":
+
+### 1. Get Your Keys
+1.  Go to [emailjs.com](https://www.emailjs.com/) -> Sign Up (Free).
+2.  Add **New Service** (Select Gmail/Outlook) -> Copy `Service ID`.
+3.  Go to **Email Templates** -> Create New -> Copy `Template ID`.
+4.  Go to **Account** (Avatar) -> Copy `Public Key`.
+
+### 2. Enter Keys in Code
+Open `script.js` and paste them here:
+- Line 4: Replace `YOUR_PUBLIC_KEY`
+- Line 95: Replace `YOUR_SERVICE_ID`
+- Line 95: Replace `YOUR_TEMPLATE_ID`
+- Uncomment (remove `//`) the code lines.
+
+### 3. Facebook Pixel
+1.  Go to [Facebook Events Manager](https://business.facebook.com/events_manager).
+2.  Copy your **Pixel ID**.
+3.  Open `index.html` and `booking.html`.
+4.  Replace `YOUR_PIXEL_ID_HERE` with your number.
+
+That's it! 
+
+## Troubleshooting
+
+### Error: "412 Gmail_API: Request had insufficient authentication scopes"
+If you see this error when connecting Gmail:
+1.  Click **Disconnect** in EmailJS.
+2.  Click **Connect** again.
+3.  When the Google popup appears, **Check the box** that says:
+    *   "Read, compose, send, and permanently delete all your email from Gmail" (or similar).
+    *   **Do not skip this box!** It is required to send emails.
+4.  Then click **Continue**.
+
